@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="ari-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    
+    
+    <linearGradient id="ari-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#E2E8F0" stroke-width="0.75" opacity="0.5" />
+    </pattern>
+  </defs>
+
+  
+  <rect x="12" y="12" width="136" height="136" rx="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="12" y="12" width="136" height="136" rx="28" fill="url(#grid)" />
+
+  
+  <circle cx="80" cy="80" r="46" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="4 4" />
+  
+  
+  <path d="M 47.5 112.5 A 46 46 0 1 1 112.5 112.5" fill="none" stroke="url(#ari-accent)" stroke-width="4.5" stroke-linecap="round" />
+
+  
+  <g stroke="#64748B" stroke-width="1.5" stroke-linecap="round">
+    <line x1="80" y1="26" x2="80" y2="31" />
+    <line x1="26" y1="80" x2="31" y2="80" />
+    <line x1="129" y1="80" x2="134" y2="80" />
+    <line x1="41.8" y1="41.8" x2="45.3" y2="45.3" />
+    <line x1="118.2" y1="41.8" x2="114.7" y2="45.3" />
+  </g>
+
+  
+  
+  <path d="M 80 46 L 56 106 L 67 106 L 80 71 L 93 106 L 104 106 Z" fill="url(#ari-grad)" />
+  
+  
+  <path d="M 65 90 L 76 90 L 81 96 L 91 81 L 97 81" fill="none" stroke="url(#ari-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <circle cx="80" cy="46" r="4.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5" />
+  
+  <circle cx="61.5" cy="106" r="3.5" fill="#0284C7" />
+  <circle cx="98.5" cy="106" r="3.5" fill="#10B981" />
+</svg>
