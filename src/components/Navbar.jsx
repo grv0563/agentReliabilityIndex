@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import ariLogo from '../assets/ari_logo.svg'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'insight', label: 'Insight', href: '#insight' },
+  { id: 'methodology', label: 'Methodology', href: '#methodology' },
   { id: 'agent-index', label: 'Agent Index', href: '#agent-index' },
 ]
 
-export default function Navbar({ activeSection, onNavigate }) {
+const Navbar = memo(function Navbar({ activeSection, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const progressRef = useRef(null)
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -19,6 +21,40 @@ export default function Navbar({ activeSection, onNavigate }) {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  // Zero-rerender GPU-composited reading depth progress bar
+  useEffect(() => {
+    let rafId = 0
+
+    const updateProgress = () => {
+      rafId = 0
+      const el = progressRef.current
+      if (!el) return
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight
+      const ratio =
+        scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0
+      el.style.transform = `scaleX(${ratio})`
+    }
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress)
+      }
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
   }, [])
 
   const handleLinkClick = (event, sectionId) => {
@@ -39,8 +75,8 @@ export default function Navbar({ activeSection, onNavigate }) {
             src={ariLogo}
             alt=""
             className="site-navbar__logo"
-            width="28"
-            height="28"
+            width="26"
+            height="26"
           />
           <span className="site-navbar__wordmark">Agent Reliability Index</span>
         </a>
@@ -87,6 +123,10 @@ export default function Navbar({ activeSection, onNavigate }) {
         </div>
       </div>
 
+      <div className="site-navbar__progress-track" aria-hidden="true">
+        <div ref={progressRef} className="site-navbar__progress-fill" />
+      </div>
+
       {menuOpen && (
         <nav
           id="mobile-nav-drawer"
@@ -111,4 +151,6 @@ export default function Navbar({ activeSection, onNavigate }) {
       )}
     </header>
   )
-}
+})
+
+export default Navbar
